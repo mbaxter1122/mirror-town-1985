@@ -30,9 +30,15 @@ const synth = window.speechSynthesis;
 let readingSession = 0;
 let currentSpeech;
 let autoRead = false;
+let activeControl;
+function clearAudioControl() {
+  if (activeControl) activeControl.setAttribute('aria-pressed','false');
+  activeControl = null;
+}
 if (synth) synth.getVoices();
 
 function stopReading() {
+  clearAudioControl();
   readingSession++;
   if (synth) synth.cancel();
   currentSpeech = null;
@@ -63,7 +69,7 @@ function readAloud(parts) {
   const session = readingSession;
   function speakNext() {
     if (session !== readingSession) return;
-    if (!chunks.length) { status.textContent = 'Finished reading.'; return; }
+    if (!chunks.length) { clearAudioControl(); status.textContent = 'Finished reading.'; return; }
     const [line, side] = chunks.shift();
     const u = new SpeechSynthesisUtterance(line);
     const voice = narrator(side);
@@ -72,7 +78,7 @@ function readAloud(parts) {
     u.rate = 0.96;
     u.pitch = 1;
     u.onend = speakNext;
-    u.onerror = () => { if (session === readingSession) status.textContent = 'Audio could not play. Check your device’s speech settings and try again.'; };
+    u.onerror = () => { if (session === readingSession) { clearAudioControl(); status.textContent = 'Audio could not play. Check your device’s speech settings and try again.'; } };
     currentSpeech = u;
     synth.speak(u);
   }
@@ -84,8 +90,21 @@ function audioButton(label, action) {
   const b = document.createElement('button');
   b.type = 'button';
   b.className = 'choice audio-control';
-  b.textContent = label;
-  b.onclick = action;
+  const stop = label === 'Stop audio';
+  b.title = label;
+  b.setAttribute('aria-label', label);
+  if (!stop) b.setAttribute('aria-pressed', 'false');
+  b.className += ' boom-control';
+  b.innerHTML = '<svg width="54" height="40" viewBox="0 0 64 46" aria-hidden="true" focusable="false"><g stroke="#202c37" stroke-width="2.4" stroke-linejoin="round"><path d="M40 13 58 2M19 13V7h26v6" fill="none"/><rect x="2" y="13" width="60" height="30" rx="3" fill="#f2bb54"/><path d="M4 18h56" fill="none"/><g fill="#445762"><circle cx="14" cy="31" r="8"/><circle cx="50" cy="31" r="8"/></g><g fill="#a4ceca"><circle cx="14" cy="31" r="3"/><circle cx="50" cy="31" r="3"/></g><rect x="24" y="23" width="16" height="14" rx="2" fill="#fff3cc"/></g><path class="play-glyph" d="M29 26v8l7-4z" fill="#263844"/><path class="stop-glyph" d="M28 26h8v8h-8z" fill="#963e30"/></svg>';
+  if (stop) b.classList.add('stop-control');
+  b.onclick = () => {
+    if (stop || activeControl === b) { stopReading(); return; }
+    action();
+    if (document.querySelector('#reader-status')?.textContent === 'Reading aloud…') {
+      activeControl = b;
+      b.setAttribute('aria-pressed','true');
+    }
+  };
   return b;
 }
 
@@ -93,7 +112,8 @@ function beside(section, description, getText = () => section.textContent, side 
   const row = document.createElement('div');
   row.className = 'section-reading';
   const button = audioButton('▶ Listen', () => readAloud([[getText(), side]]));
-  button.setAttribute('aria-label', 'Listen to ' + description);
+  button.title = 'Listen to ' + description;
+  button.setAttribute('aria-label', button.title);
   section.before(row);
   row.append(section, button);
 }
