@@ -15,16 +15,76 @@ const stops=[
 ["Menus","The menu shows what the diner sells and what each meal costs in dollars. The owner can test a new lunch special. If customers keep ordering it and its price covers the cost of making it, the owner has a reason to keep it.","This canteen is a dining hall where workers can buy a prepared meal. Its menu board lists today’s dishes and prices in rubles. Cooks use the food delivered to the kitchen. When one pot is empty, a customer may have to pick another dish.",[41,27,87,32]],
 ["Serving counter","At the diner, a server takes an order and passes it to the cook. A customer can ask how they want their eggs cooked. The owner uses money from meals to pay for food, workers, and the space. Empty seats mean fewer sales.","At the canteen counter, cooks have already prepared large batches of food. A worker takes a tray and picks from the dishes ready to serve. Many people can get lunch during a short break, though there is less room for a special order.",[35,56,64,57]],
 ["Lunch tables","Look at the workers eating together. One might buy a full meal while a friend orders only coffee to save money. Their choices depend on the menu, the money in their pockets, and how soon they need to get back to work.","Workers here also use lunch to rest and talk. A low-priced canteen meal can leave more of a paycheck for other needs. A worker with a short break still has to think about the line and which dishes are left.",[16,65,87,88]]]}];
+const objectQuestions = [
+  [
+    "Who can lower the price of cereal in the U.S. store? Who sets prices in the Soviet state store?",
+    "The Soviet shopper wants carrots, but only peas arrive. Why might the U.S. grocer and the Soviet clerk stock different foods?",
+    "Imagine you have just enough money for dinner. What could slow you down at the Soviet counter? What might you change at the U.S. checkout?"
+  ],
+  [
+    "A family needs a bigger home. What would it look for in a U.S. newspaper ad? What would it look for on the Soviet notice board?",
+    "Why would a U.S. renter check the deposit on a lease, while a Soviet housing clerk asks how many people share a room?",
+    "What has to happen before a family gets the keys in each office?"
+  ],
+  [
+    "A shop asks for twenty bikes with baskets. Which paper would help each factory manager decide what to build?",
+    "One factory has unsold bikes. The other is waiting for steel. How could each problem slow the building of frames?",
+    "Why would a worker in either factory check a wheel before sending out the bike?"
+  ],
+  [
+    "A sandwich sells out at the diner and a soup runs out at the canteen. Who or what helps decide tomorrow’s menu in each place?",
+    "You have a short lunch break. Which counter would you choose for speed? What detail supports your choice?",
+    "Look at the people eating together. Name one thing workers in both countries have in common and one way their lunch choices can differ."
+  ]
+];
+let answers = objectQuestions.map(row => row.map(() => ''));
 const app=document.querySelector('#app'),key='mirror-town-1985-v1',country=['United States','Soviet Union'];let seen=[0,0,0,0],notes=['','','',''],available=true;
-try{const s=JSON.parse(localStorage.getItem(key));if(s?.seen?.length===4&&s.seen.every(Number.isInteger)&&s?.notes?.length===4&&s.notes.every(n=>typeof n==='string'))({seen,notes}=s)}catch{}
-function persist(){try{localStorage.setItem(key,JSON.stringify({seen,notes}));available=true}catch{available=false}counter()}
-function complete(i){return seen[i]===7&&notes[i].trim().length>0}function counter(){document.querySelector('#counter').textContent=stops.filter((_,i)=>complete(i)).length+'/4'}
+try{const s=JSON.parse(localStorage.getItem(key));if(s?.seen?.length===4&&s.seen.every(Number.isInteger)&&s?.notes?.length===4&&s.notes.every(n=>typeof n==='string'))({seen,notes}=s);if(Array.isArray(s?.answers)&&s.answers.length===4&&s.answers.every(row=>Array.isArray(row)&&row.length===3&&row.every(x=>typeof x==='string')))answers=s.answers}catch{}
+function persist(){try{localStorage.setItem(key,JSON.stringify({seen,notes,answers}));available=true}catch{available=false}counter()}
+function complete(i){return seen[i]===7&&answers[i].every(x=>x.trim())&&notes[i].trim().length>0}function counter(){document.querySelector('#counter').textContent=stops.filter((_,i)=>complete(i)).length+'/4'}
 function bg(i){return 'background-position:'+(i%2*100)+'% '+(Math.floor(i/2)*100)+'%'}const legends='<div class="legends"><span>USA · Capitalism</span><span>USSR · Communism</span></div>';
-function town(){app.innerHTML='<div class="eyebrow">USA / USSR &nbsp; · &nbsp; 1985</div><h1>Mirror Town</h1><p>One street, two ways of life. Enter a building and look for clues on both sides.</p><div class="town">'+stops.map((s,i)=>'<a class="building" href="#stop-'+i+'"><div class="art" style="'+bg(i)+'"></div>'+legends+'<div class="place">'+s.title+'<span>'+(complete(i)?'✓ Complete':'Enter building')+'</span></div></a>').join('')+'</div><details><summary>About this street and its sources</summary><p>This imaginary street brings two urban settings from 1985 together. Each left half shows a U.S. private business or rental. Each right half shows a Soviet state workplace, store, or housing office. Both countries also had other arrangements. Soviet signs appear in English for this tour. The pictures and paperwork are illustrations.</p><a href="https://kommunalka.colgate.edu/cfm/bilingual_view.cfm?ClipID=375&Format=Essay&Language=English&TourID=900">Colgate University · Housing waiting lists</a> · <a href="https://documents1.worldbank.org/curated/en/379991468134386346/pdf/777730v30Box370f0the0soviet0economy.pdf">A Study of the Soviet Economy · Retail trade</a></details>'}
-function room(i){const s=stops[i];app.innerHTML='<a class="back" href="#town">Town street</a><div class="eyebrow">Inside Mirror Town · 1985</div><h1>'+s.title+'</h1><p>Click a numbered object on either side to compare the two clues.</p><div class="layout"><div class="scene">'+legends+'<div class="art inside" style="'+bg(i)+'">'+s.objects.map((o,j)=>[0,1].map(t=>'<button class="num" data-j="'+j+'" aria-pressed="false" aria-label="'+country[t]+', '+o[0]+'" style="left:'+o[3][2*t]+'%;top:'+o[3][2*t+1]+'%">'+(j+1)+'</button>').join('')).join('')+'</div></div><section class="clues"><h2>Examine the room</h2><div class="actions">'+s.objects.map((o,j)=>'<button class="choice" aria-pressed="false" data-j="'+j+'">'+(j+1)+'. '+o[0]+'</button>').join('')+'</div><div id="clue" aria-live="polite"><p>Pick an object to find out what it tells you about life here.</p></div></section></div><section class="paper"><h2>Field notebook</h2><label for="writing">'+s.question+'</label><small>Use a detail from each side. You can start with “In the U.S.…” and “In the USSR…”</small><textarea id="writing"></textarea><small id="status"></small></section><div class="actions"><a href="#town" class="button">Return to the street</a><a href="#book" class="button">Read my notebook</a></div>';
-const a=document.querySelector('textarea');a.value=notes[i];function status(){document.querySelector('#status').textContent=s.objects.filter((_,j)=>seen[i]&(1<<j)).length+'/3 objects examined. '+(available?'Writing saves in this browser.':'Storage is unavailable. Print your notebook before leaving.')}
-a.oninput=()=>{notes[i]=a.value;persist();status()};app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{stopReading();const j=Number(b.dataset.j),o=s.objects[j];seen[i]|=1<<j;persist();app.querySelectorAll('[data-j]').forEach(k=>k.setAttribute('aria-pressed',String(+k.dataset.j===j)));document.querySelector('#clue').innerHTML='<h2>'+o[0]+'</h2>'+country.map((n,t)=>'<div class="evidence '+(t?'sov':'')+'"><b>'+n+'</b><p>'+o[t+1]+'</p></div>').join('');addClueAudio();if(autoRead)readAloud([[country[0]+'. '+o[1],'us'],[country[1]+'. '+o[2],'sov']]);status()});status()}
-function book(){app.innerHTML='<a href="#town" class="back">Town street</a><div class="eyebrow">USA / USSR · 1985</div><h1>My field notebook</h1><p>'+stops.filter((_,i)=>complete(i)).length+' of 4 stops complete. Examine three objects and write a comparison at each stop.</p>'+stops.map((s,i)=>'<section class="paper entry"><h2>'+s.title+'</h2><b>'+s.question+'</b><p></p><a class="button" href="#stop-'+i+'">Visit this stop</a></section>').join('')+'<div class="actions"><button class="action" onclick="print()">Print or save as PDF</button></div>';app.querySelectorAll('.entry p').forEach((p,i)=>p.textContent=notes[i]||'No response yet.')}
+function town(){app.innerHTML='<div class="eyebrow">USA / USSR &nbsp; · &nbsp; 1985</div><h1>Mirror Town</h1><p><strong>45-minute investigation</strong></p><p><b>Start · 4 minutes.</b> Study the storefronts. With a partner, predict one decision a business owner might make and one a government planner might make.</p><p><b>Explore · 9 minutes per building.</b> Spend about 2 minutes on each object. Read or listen to both clues and answer its question in one sentence. Use the last 3 minutes to write your building comparison.</p><p><b>Review · 5 minutes.</b> Open your notebook. Share one comparison with a partner, then improve one answer by adding a detail from the scene.</p><div class="town">'+stops.map((s,i)=>'<a class="building" href="#stop-'+i+'"><div class="art" style="'+bg(i)+'"></div>'+legends+'<div class="place">'+s.title+'<span>'+(complete(i)?'✓ Complete':'Enter building')+'</span></div></a>').join('')+'</div><details><summary>About this street and its sources</summary><p>This imaginary street brings two urban settings from 1985 together. Each left half shows a U.S. private business or rental. Each right half shows a Soviet state workplace, store, or housing office. Both countries also had other arrangements. Soviet signs appear in English for this tour. The pictures and paperwork are illustrations.</p><a href="https://kommunalka.colgate.edu/cfm/bilingual_view.cfm?ClipID=375&Format=Essay&Language=English&TourID=900">Colgate University · Housing waiting lists</a> · <a href="https://documents1.worldbank.org/curated/en/379991468134386346/pdf/777730v30Box370f0the0soviet0economy.pdf">A Study of the Soviet Economy · Retail trade</a></details>'}
+function room(i){const s=stops[i];app.innerHTML='<a class="back" href="#town">Town street</a><div class="eyebrow">Inside Mirror Town · 1985</div><h1>'+s.title+'</h1><p>Spend 9 minutes here. Pick each of the three objects, compare both clues, and answer its question. Finish with the building comparison.</p><div class="layout"><div class="scene">'+legends+'<div class="art inside" style="'+bg(i)+'">'+s.objects.map((o,j)=>[0,1].map(t=>'<button class="num" data-j="'+j+'" aria-pressed="false" aria-label="'+country[t]+', '+o[0]+'" style="left:'+o[3][2*t]+'%;top:'+o[3][2*t+1]+'%">'+(j+1)+'</button>').join('')).join('')+'</div></div><section class="clues"><h2>Examine the room</h2><div class="actions">'+s.objects.map((o,j)=>'<button class="choice" aria-pressed="false" data-j="'+j+'">'+(j+1)+'. '+o[0]+'</button>').join('')+'</div><div id="clue" aria-live="polite"><p>Pick an object to find out what it tells you about life here.</p></div></section></div><section class="paper"><h2>Building comparison</h2><label for="writing">'+s.question+'</label><small>Use a detail from each side. You can start with “In the U.S.…” and “In the USSR…”</small><textarea id="writing"></textarea><small id="status"></small></section><div class="actions"><a href="#town" class="button">Return to the street</a><a href="#book" class="button">Read my notebook</a></div>';
+const a=document.querySelector('textarea');a.value=notes[i];function status(){document.querySelector('#status').textContent=s.objects.filter((_,j)=>seen[i]&(1<<j)).length+'/3 objects examined. '+answers[i].filter(x=>x.trim()).length+'/3 questions answered. '+(available?'Writing saves in this browser.':'Storage is unavailable. Print your notebook before leaving.')}
+a.oninput=()=>{notes[i]=a.value;persist();status()};app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{stopReading();const j=Number(b.dataset.j),o=s.objects[j];seen[i]|=1<<j;persist();app.querySelectorAll('[data-j]').forEach(k=>k.setAttribute('aria-pressed',String(+k.dataset.j===j)));document.querySelector('#clue').innerHTML='<h2>'+o[0]+'</h2>'+country.map((n,t)=>'<div class="evidence '+(t?'sov':'')+'"><b>'+n+'</b><p>'+o[t+1]+'</p></div>').join('');addClueAudio();showObjectQuestion(i,j,status);if(autoRead)readAloud([[country[0]+'. '+o[1],'us'],[country[1]+'. '+o[2],'sov']]);status()});status()}
+function showObjectQuestion(i, j, refresh) {
+  const area = document.createElement('div');
+  area.className = 'paper';
+  area.innerHTML = '<label for="object-answer"></label><textarea id="object-answer" rows="2" placeholder="Write one sentence using a clue."></textarea>';
+  document.querySelector('#clue').append(area);
+  const label = area.querySelector('label');
+  label.textContent = objectQuestions[i][j];
+  const input = area.querySelector('textarea');
+  input.value = answers[i][j];
+  input.oninput = () => { answers[i][j] = input.value; persist(); refresh(); };
+  beside(label, 'the object question');
+  beside(input, 'my object answer', () => input.value.trim() || 'Your answer space is empty.');
+}
+function book() {
+  app.innerHTML = '<a href="#town" class="back">Town street</a><h1>My field notebook</h1><p>' +
+    stops.filter((_, i) => complete(i)).length + ' of 4 buildings complete. Use your final 5 minutes to share a comparison, then add a detail to one answer.</p>';
+  stops.forEach((stop, i) => {
+    const entry = document.createElement('section');
+    entry.className = 'paper entry';
+    entry.innerHTML = '<h2>' + stop.title + '</h2>';
+    const rows = stop.objects.map((obj, j) => [obj[0], objectQuestions[i][j], answers[i][j]]);
+    rows.push(['Building comparison', stop.question, notes[i]]);
+    for (const [title, question, answer] of rows) {
+      const part = document.createElement('div');
+      part.innerHTML = '<h3></h3><b></b><p></p>';
+      part.querySelector('h3').textContent = title;
+      part.querySelector('b').textContent = question;
+      part.querySelector('p').textContent = answer || 'No response yet.';
+      entry.append(part);
+      beside(part.querySelector('b'), title + ' question');
+      beside(part.querySelector('p'), title + ' response');
+    }
+    const edit = document.createElement('a');
+    edit.className = 'button'; edit.href = '#stop-' + i; edit.textContent = 'Edit answers at this stop';
+    entry.append(edit); app.append(entry);
+  });
+  app.insertAdjacentHTML('beforeend','<div class="actions"><button class="action" onclick="print()">Print or save as PDF</button></div>');
+}
 // Keep speech local to the student's device and stop it when the scene changes.
 const synth = window.speechSynthesis;
 let readingSession = 0;
@@ -180,11 +240,6 @@ function addReadingTools() {
   bar.append(audioButton('Listen to this page', () => readAloud(screenText())), audioButton('Stop audio', stopReading), status);
   app.querySelector('h1').after(bar);
   app.querySelectorAll(':scope > p, #clue > p, details > p').forEach(p => beside(p, 'this section'));
-  app.querySelectorAll('.entry').forEach(entry => {
-    const title = entry.querySelector('h2').textContent;
-    beside(entry.querySelector('b'), title + ' question');
-    beside(entry.querySelector('p'), title + ' response');
-  });
   const field = app.querySelector('textarea');
   if (field) {
     const toggle = document.createElement('label');
