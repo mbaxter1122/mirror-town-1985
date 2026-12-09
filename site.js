@@ -89,10 +89,19 @@ function audioButton(label, action) {
   return b;
 }
 
+function beside(section, description, getText = () => section.textContent, side = 'guide') {
+  const row = document.createElement('div');
+  row.className = 'section-reading';
+  const button = audioButton('▶ Listen', () => readAloud([[getText(), side]]));
+  button.setAttribute('aria-label', 'Listen to ' + description);
+  section.before(row);
+  row.append(section, button);
+}
+
 function addClueAudio() {
   app.querySelectorAll('.evidence').forEach((el, i) => {
     const line = el.querySelector('p').textContent;
-    el.append(audioButton('Listen · ' + country[i], () => readAloud([[line, i ? 'sov' : 'us']])));
+    beside(el.querySelector('b'), 'the ' + country[i] + ' clue', () => line, i ? 'sov' : 'us');
   });
 }
 
@@ -114,6 +123,12 @@ function addReadingTools() {
   status.setAttribute('role','status');
   bar.append(audioButton('Listen to this page', () => readAloud(screenText())), audioButton('Stop audio', stopReading), status);
   app.querySelector('h1').after(bar);
+  app.querySelectorAll(':scope > p, #clue > p, details > p').forEach(p => beside(p, 'this section'));
+  app.querySelectorAll('.entry').forEach(entry => {
+    const title = entry.querySelector('h2').textContent;
+    beside(entry.querySelector('b'), title + ' question');
+    beside(entry.querySelector('p'), title + ' response');
+  });
   const field = app.querySelector('textarea');
   if (field) {
     const toggle = document.createElement('label');
@@ -124,8 +139,9 @@ function addReadingTools() {
     toggle.append(checkbox, ' Read both clues when I pick an object');
     bar.append(toggle);
     const label = app.querySelector('label[for="writing"]');
-    label.after(audioButton('Listen to question', () => readAloud([[label.textContent, 'guide']])));
-    field.after(audioButton('Listen to my writing', () => readAloud([[field.value.trim() || 'Your writing space is empty.', 'guide']])));
+    beside(label, 'the question');
+    beside(app.querySelector('.paper small'), 'the writing directions');
+    beside(field, 'my writing', () => field.value.trim() || 'Your writing space is empty.');
   }
 }
 function route(){stopReading();let m=location.hash.match(/^#stop-([0-3])$/);if(m)room(+m[1]);else if(location.hash==='#book')book();else town();addReadingTools();counter();window.scrollTo(0,0);const h=app.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}window.addEventListener('hashchange',route);route();
