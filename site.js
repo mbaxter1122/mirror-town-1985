@@ -41,16 +41,15 @@ function stopReading() {
 }
 
 function narrator(side) {
-  const voices = synth.getVoices();
-  const english = voices.filter(v => /^en/i.test(v.lang));
-  const american = english.filter(v => /^en[-_]US/i.test(v.lang));
+  const voices = synth.getVoices().filter(v => /^en/i.test(v.lang));
+  const natural = voices.filter(v => /natural|neural|enhanced|premium|google/i.test(v.name));
+  const preferred = natural.length ? natural : voices;
   if (side === 'sov') {
-    return english.find(v => /russian/i.test(v.name)) ||
-      voices.find(v => /^ru/i.test(v.lang) && /pavel|yuri|dmitry|maxim/i.test(v.name)) ||
-      voices.find(v => /^ru/i.test(v.lang)) || english.find(v => /daniel|george/i.test(v.name)) || english[0];
+    const accented = voices.find(v => /russian/i.test(v.name));
+    if (accented) return accented;
   }
-  return american.find(v => /western|southern|texas/i.test(v.name)) ||
-    american.find(v => /grandpa|reed|david|alex/i.test(v.name)) || american[0] || english[0];
+  const locale = side === 'sov' ? /^en[-_]GB/i : /^en[-_]US/i;
+  return preferred.find(v => locale.test(v.lang)) || preferred.find(v => v.default) || preferred[0];
 }
 
 function readAloud(parts) {
@@ -60,9 +59,7 @@ function readAloud(parts) {
     status.textContent = 'Speech is unavailable in this browser. Try the device’s built-in screen reader.';
     return;
   }
-  const chunks = parts.flatMap(([content, side]) =>
-    (content.replace(/U\.S\./g, 'United States').match(/[^.!?]+[.!?]+|[^.!?]+$/g) || []).map(sentence => [sentence.trim(), side])
-  ).filter(([line]) => line);
+  const chunks = parts.map(([text, side]) => [text.trim().replace(/U\.S\./g, 'United States'), side]).filter(([text]) => text);
   const session = readingSession;
   function speakNext() {
     if (session !== readingSession) return;
@@ -72,8 +69,8 @@ function readAloud(parts) {
     const voice = narrator(side);
     if (voice) u.voice = voice;
     u.lang = voice?.lang || 'en-US';
-    u.rate = side === 'us' ? 0.85 : 0.91;
-    u.pitch = side === 'us' ? 0.85 : side === 'sov' ? 0.78 : 1;
+    u.rate = 0.96;
+    u.pitch = 1;
     u.onend = speakNext;
     u.onerror = () => { if (session === readingSession) status.textContent = 'Audio could not play. Check your device’s speech settings and try again.'; };
     currentSpeech = u;
