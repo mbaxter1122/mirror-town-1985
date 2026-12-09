@@ -94,8 +94,8 @@ function audioButton(label, action) {
   b.title = label;
   b.setAttribute('aria-label', label);
   if (!stop) b.setAttribute('aria-pressed', 'false');
-  b.className += ' boom-control';
-  b.innerHTML = '<svg width="54" height="40" viewBox="0 0 64 46" aria-hidden="true" focusable="false"><g stroke="#202c37" stroke-width="2.4" stroke-linejoin="round"><path d="M40 13 58 2M19 13V7h26v6" fill="none"/><rect x="2" y="13" width="60" height="30" rx="3" fill="#f2bb54"/><path d="M4 18h56" fill="none"/><g fill="#445762"><circle cx="14" cy="31" r="8"/><circle cx="50" cy="31" r="8"/></g><g fill="#a4ceca"><circle cx="14" cy="31" r="3"/><circle cx="50" cy="31" r="3"/></g><rect x="24" y="23" width="16" height="14" rx="2" fill="#fff3cc"/></g><path class="play-glyph" d="M29 26v8l7-4z" fill="#263844"/><path class="stop-glyph" d="M28 26h8v8h-8z" fill="#963e30"/></svg>';
+  b.className += ' record-control';
+  b.innerHTML = '<svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g class="vinyl"><circle cx="24" cy="24" r="22" fill="#171e29" stroke="#071019"/><g fill="none" stroke="#505969" stroke-width=".8"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="13"/></g><path d="M7 15a19 19 0 0 1 9-8m18 34a19 19 0 0 0 7-8" fill="none" stroke="#a7b1bd" stroke-width="2"/><circle cx="24" cy="24" r="9" fill="#efad50"/><path d="M16 22h16" stroke="#cf603c" stroke-width="3"/></g><path class="play-glyph" d="M22 20v8l6-4z" fill="#26333c"/><path class="stop-glyph" d="M21 21h6v6h-6z" fill="#26333c"/></svg>';
   if (stop) b.classList.add('stop-control');
   b.onclick = () => {
     if (stop || activeControl === b) { stopReading(); return; }
