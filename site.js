@@ -1,20 +1,20 @@
 const stops=[
 {title:'Grocery store',question:'Both shoppers need food for dinner. How can prices and the food on the shelf shape what each one takes home?',objects:[
-['Price signs','The store manager marks down cereal to draw shoppers away from other stores. A sale helps a family stretch its dollars.','At this state store, the government sets the price. A family can plan for that price, but a low price cannot put a missing item back on the shelf.',[18,42,93,30]],
-['Food shelves','Several companies sell boxed cereal here. The shop gives shelf space to brands it thinks people will buy.','The counter holds jars and tins from assigned suppliers. What is on sale today depends on what arrived. Some foods sell out before the next delivery.',[10,31,64,32]],
-['Shopping counter','A customer brings items to the checkout and pays in dollars. A full cart still has to fit the family budget.','The clerk weighs loose food and serves customers in turn. People pay in rubles. A shopper may spend time in line as well as money.',[35,79,70,61]]]},
+["Price signs","Look at the sale tag on the cereal. This store’s manager can lower the price to bring in shoppers. A parent who buys two boxes on sale might have enough money left for milk.","Look at the price card beside the food. In this state store, the government sets the price. A shopper can bring the right number of rubles for butter. If the last pack sells before her turn, she must try another day or another shop.",[18,42,93,30]],
+["Food shelves","Several companies make the cereal boxes on this shelf. The grocer buys boxes from suppliers and sells them to shoppers. If one brand stays on the shelf for weeks, the grocer can use that space for a brand customers ask for.","Look behind the clerk at the rows of jars and tins. This shop gets food through a state supply system. If the truck brings canned peas but no fresh carrots, a shopper planning soup may have to change the recipe.",[10,31,64,32]],
+["Shopping counter","Look at the cart by the checkout. A shopper chooses food from the shelves and pays the cashier in dollars. If the total is too high, the shopper can put a box back or trade it for a cheaper brand.","Look for the scale on the counter. A shopper asks for a piece of cheese. The clerk weighs it to work out the cost in rubles. On a busy day, the shopper also has to decide how long to wait in line.",[35,79,70,61]]]},
 {title:'Apartment office',question:'Two families need a larger home. What might help each family move, and what might make it wait?',objects:[
-['Notice board','A renter scans ads for apartments. A nearby home may be available today, but its rent may be too high.','A family asks to join a housing list. Local offices and workplaces help assign state housing. A growing family may qualify for more space and still wait years.',[24,32,73,32]],
-['Paperwork','The lease lists rent and rules. The owner may ask for a deposit before handing over the keys.','A housing clerk checks the family record. The number of people and the space they already have can affect a request.',[31,85,70,83]],
-['Keys','At this private rental, the family can move in once the owner agrees and they can cover the costs.','In this state apartment, rent is kept low. The family receives keys when an apartment is assigned and becomes available.',[10,90,90,90]]]},
+["Notice board","The newspaper ads list homes that owners want to rent. A family can compare the rent, the number of rooms, and the distance to work. An empty apartment close to work is only a choice if the family can afford it.","This board shows a waiting list for state housing. A family that needs more room can apply through a housing office or a workplace. Getting on the list is one step. A suitable apartment still has to open up.",[24,32,73,32]],
+["Paperwork","The paper on the desk is a lease, an agreement between the renter and the owner. It says how much rent is due each month. The family may also need a deposit, money paid ahead of time to cover possible damage.","The open record helps the clerk check a family’s housing needs. How many people live together? How much space do they share? These facts can affect who qualifies for a larger home. The clerk records the request while the family waits.",[31,85,70,83]],
+["Keys","Imagine the keys on this desk fit a two-bedroom apartment. The owner agrees to rent it to the family. Once they sign the lease and make the first payments, they can take the keys and plan their move.","Here the keys go to a family after an apartment has been assigned to them. Rent in state housing is usually low, which helps the family budget. Until a suitable home is assigned, the family may keep sharing a crowded room.",[10,90,90,90]]]},
 {title:'Bicycle works',question:'Riders want a different kind of bike. What evidence shows who could change what each factory builds?',objects:[
-['Work orders','A bike shop sends an order to the company. Its managers look at sales before deciding which models to build.','A plan sets a target for this state factory. Its managers arrange workers, parts, and time to meet that target.',[12,84,75,36]],
-['Bicycle frames','These frames are for models the company expects stores to sell. Unsold bikes cost the company money.','These frames are for bikes in the factory plan. If a shipment of steel arrives late, workers can miss their target.',[11,37,58,57]],
-['Tool bench','A mechanic fits parts and checks that a wheel turns freely. A faulty bike may come back from a buyer.','A mechanic also needs good tools and parts. Reaching a production target still takes skilled work.',[37,90,80,90]]]},
+["Work orders","The order sheet tells the factory what a bike shop wants to buy. Suppose the shop asks for twenty bikes with baskets. The company can switch some workers to that model if it expects the sale to cover its costs.","The wall chart shows the work plan. A target is the number of bikes the state expects this factory to build. Managers use that number to plan shifts and request parts. A request for a new model may mean changing the plan.",[12,84,75,36]],
+["Bicycle frames","The frame is the metal body that holds a bike together. Making it uses steel and paid work time. If stores order fewer bikes, managers may build fewer frames because a bike sitting in storage brings in no money.","These frames are being made for bikes in the factory plan. A worker can have a target and all the right tools, yet still need steel from another plant. If that shipment is late, the whole line can fall behind.",[11,37,58,57]],
+["Tool bench","Find the wrench on the bench. A mechanic uses it to tighten a wheel, then spins the wheel to check the fit. If a shop gets bikes with loose wheels, it may ask for repairs or buy its next bikes from another company.","Find the tools beside the bike parts. A worker here also checks that each wheel is safe and turns freely. A bike that needs repairs takes time away from the next one. Both factories depend on the skill of the people at the bench.",[37,90,80,90]]]},
 {title:'Lunch counter',question:'It is lunchtime in 1985. How does the way each place is run affect what a worker can order?',objects:[
-['Menus','The diner owner picks meals and prices. If a sandwich stops selling, the owner can try a new special.','This public canteen offers a short menu of prepared dishes. The cooks plan meals around the food delivered that day.',[41,27,87,32]],
-['Serving counter','A customer sits at the counter and orders from a server. The diner needs enough paying customers to cover wages, rent, and food.','Customers collect their meals at the serving counter. Serving many workers an affordable hot lunch is part of this canteen’s job.',[35,56,64,57]],
-['Lunch tables','Friends meet during a work break. They can eat here if the menu fits their taste, time, and budget.','Workers also sit together and talk over lunch. A low-cost meal helps their budget, though the dish they want may run out.',[16,65,87,88]]]}];
+["Menus","The menu shows what the diner sells and what each meal costs in dollars. The owner can test a new lunch special. If customers keep ordering it and its price covers the cost of making it, the owner has a reason to keep it.","This canteen is a dining hall where workers can buy a prepared meal. Its menu board lists today’s dishes and prices in rubles. Cooks use the food delivered to the kitchen. When one pot is empty, a customer may have to pick another dish.",[41,27,87,32]],
+["Serving counter","At the diner, a server takes an order and passes it to the cook. A customer can ask how they want their eggs cooked. The owner uses money from meals to pay for food, workers, and the space. Empty seats mean fewer sales.","At the canteen counter, cooks have already prepared large batches of food. A worker takes a tray and picks from the dishes ready to serve. Many people can get lunch during a short break, though there is less room for a special order.",[35,56,64,57]],
+["Lunch tables","Look at the workers eating together. One might buy a full meal while a friend orders only coffee to save money. Their choices depend on the menu, the money in their pockets, and how soon they need to get back to work.","Workers here also use lunch to rest and talk. A low-priced canteen meal can leave more of a paycheck for other needs. A worker with a short break still has to think about the line and which dishes are left.",[16,65,87,88]]]}];
 const app=document.querySelector('#app'),key='mirror-town-1985-v1',country=['United States','Soviet Union'];let seen=[0,0,0,0],notes=['','','',''],available=true;
 try{const s=JSON.parse(localStorage.getItem(key));if(s?.seen?.length===4&&s.seen.every(Number.isInteger)&&s?.notes?.length===4&&s.notes.every(n=>typeof n==='string'))({seen,notes}=s)}catch{}
 function persist(){try{localStorage.setItem(key,JSON.stringify({seen,notes}));available=true}catch{available=false}counter()}
@@ -23,6 +23,112 @@ function bg(i){return 'background-position:'+(i%2*100)+'% '+(Math.floor(i/2)*100
 function town(){app.innerHTML='<div class="eyebrow">USA / USSR &nbsp; · &nbsp; 1985</div><h1>Mirror Town</h1><p>One street, two ways of life. Enter a building and look for clues on both sides.</p><div class="town">'+stops.map((s,i)=>'<a class="building" href="#stop-'+i+'"><div class="art" style="'+bg(i)+'"></div>'+legends+'<div class="place">'+s.title+'<span>'+(complete(i)?'✓ Complete':'Enter building')+'</span></div></a>').join('')+'</div><details><summary>About this street and its sources</summary><p>This imaginary street brings two urban settings from 1985 together. Each left half shows a U.S. private business or rental. Each right half shows a Soviet state workplace, store, or housing office. Both countries also had other arrangements. Soviet signs appear in English for this tour. The pictures and paperwork are illustrations.</p><a href="https://kommunalka.colgate.edu/cfm/bilingual_view.cfm?ClipID=375&Format=Essay&Language=English&TourID=900">Colgate University · Housing waiting lists</a> · <a href="https://documents1.worldbank.org/curated/en/379991468134386346/pdf/777730v30Box370f0the0soviet0economy.pdf">A Study of the Soviet Economy · Retail trade</a></details>'}
 function room(i){const s=stops[i];app.innerHTML='<a class="back" href="#town">Town street</a><div class="eyebrow">Inside Mirror Town · 1985</div><h1>'+s.title+'</h1><p>Click a numbered object on either side to compare the two clues.</p><div class="layout"><div class="scene">'+legends+'<div class="art inside" style="'+bg(i)+'">'+s.objects.map((o,j)=>[0,1].map(t=>'<button class="num" data-j="'+j+'" aria-pressed="false" aria-label="'+country[t]+', '+o[0]+'" style="left:'+o[3][2*t]+'%;top:'+o[3][2*t+1]+'%">'+(j+1)+'</button>').join('')).join('')+'</div></div><section class="clues"><h2>Examine the room</h2><div class="actions">'+s.objects.map((o,j)=>'<button class="choice" aria-pressed="false" data-j="'+j+'">'+(j+1)+'. '+o[0]+'</button>').join('')+'</div><div id="clue" aria-live="polite"><p>Pick an object to find out what it tells you about life here.</p></div></section></div><section class="paper"><h2>Field notebook</h2><label for="writing">'+s.question+'</label><small>Use a detail from each side. You can start with “In the U.S.…” and “In the USSR…”</small><textarea id="writing"></textarea><small id="status"></small></section><div class="actions"><a href="#town" class="button">Return to the street</a><a href="#book" class="button">Read my notebook</a></div>';
 const a=document.querySelector('textarea');a.value=notes[i];function status(){document.querySelector('#status').textContent=s.objects.filter((_,j)=>seen[i]&(1<<j)).length+'/3 objects examined. '+(available?'Writing saves in this browser.':'Storage is unavailable. Print your notebook before leaving.')}
-a.oninput=()=>{notes[i]=a.value;persist();status()};app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const j=Number(b.dataset.j),o=s.objects[j];seen[i]|=1<<j;persist();app.querySelectorAll('[data-j]').forEach(k=>k.setAttribute('aria-pressed',String(+k.dataset.j===j)));document.querySelector('#clue').innerHTML='<h2>'+o[0]+'</h2>'+country.map((n,t)=>'<div class="evidence '+(t?'sov':'')+'"><b>'+n+'</b><p>'+o[t+1]+'</p></div>').join('');status()});status()}
+a.oninput=()=>{notes[i]=a.value;persist();status()};app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{stopReading();const j=Number(b.dataset.j),o=s.objects[j];seen[i]|=1<<j;persist();app.querySelectorAll('[data-j]').forEach(k=>k.setAttribute('aria-pressed',String(+k.dataset.j===j)));document.querySelector('#clue').innerHTML='<h2>'+o[0]+'</h2>'+country.map((n,t)=>'<div class="evidence '+(t?'sov':'')+'"><b>'+n+'</b><p>'+o[t+1]+'</p></div>').join('');addClueAudio();if(autoRead)readAloud([[country[0]+'. '+o[1],'us'],[country[1]+'. '+o[2],'sov']]);status()});status()}
 function book(){app.innerHTML='<a href="#town" class="back">Town street</a><div class="eyebrow">USA / USSR · 1985</div><h1>My field notebook</h1><p>'+stops.filter((_,i)=>complete(i)).length+' of 4 stops complete. Examine three objects and write a comparison at each stop.</p>'+stops.map((s,i)=>'<section class="paper entry"><h2>'+s.title+'</h2><b>'+s.question+'</b><p></p><a class="button" href="#stop-'+i+'">Visit this stop</a></section>').join('')+'<div class="actions"><button class="action" onclick="print()">Print or save as PDF</button></div>';app.querySelectorAll('.entry p').forEach((p,i)=>p.textContent=notes[i]||'No response yet.')}
-function route(){let m=location.hash.match(/^#stop-([0-3])$/);if(m)room(+m[1]);else if(location.hash==='#book')book();else town();counter();window.scrollTo(0,0);const h=app.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}window.addEventListener('hashchange',route);route();
+// Keep speech local to the student's device and stop it when the scene changes.
+const synth = window.speechSynthesis;
+let readingSession = 0;
+let currentSpeech;
+let autoRead = false;
+if (synth) synth.getVoices();
+
+function stopReading() {
+  readingSession++;
+  if (synth) synth.cancel();
+  currentSpeech = null;
+  const status = document.querySelector('#reader-status');
+  if (status) status.textContent = '';
+}
+
+function narrator(side) {
+  const voices = synth.getVoices();
+  const english = voices.filter(v => /^en/i.test(v.lang));
+  const american = english.filter(v => /^en[-_]US/i.test(v.lang));
+  if (side === 'sov') {
+    return english.find(v => /russian/i.test(v.name)) ||
+      voices.find(v => /^ru/i.test(v.lang) && /pavel|yuri|dmitry|maxim/i.test(v.name)) ||
+      voices.find(v => /^ru/i.test(v.lang)) || english.find(v => /daniel|george/i.test(v.name)) || english[0];
+  }
+  return american.find(v => /western|southern|texas/i.test(v.name)) ||
+    american.find(v => /grandpa|reed|david|alex/i.test(v.name)) || american[0] || english[0];
+}
+
+function readAloud(parts) {
+  stopReading();
+  const status = document.querySelector('#reader-status');
+  if (!synth || !window.SpeechSynthesisUtterance) {
+    status.textContent = 'Speech is unavailable in this browser. Try the device’s built-in screen reader.';
+    return;
+  }
+  const chunks = parts.flatMap(([content, side]) =>
+    (content.replace(/U\.S\./g, 'United States').match(/[^.!?]+[.!?]+|[^.!?]+$/g) || []).map(sentence => [sentence.trim(), side])
+  ).filter(([line]) => line);
+  const session = readingSession;
+  function speakNext() {
+    if (session !== readingSession) return;
+    if (!chunks.length) { status.textContent = 'Finished reading.'; return; }
+    const [line, side] = chunks.shift();
+    const u = new SpeechSynthesisUtterance(line);
+    const voice = narrator(side);
+    if (voice) u.voice = voice;
+    u.lang = voice?.lang || 'en-US';
+    u.rate = side === 'us' ? 0.85 : 0.91;
+    u.pitch = side === 'us' ? 0.85 : side === 'sov' ? 0.78 : 1;
+    u.onend = speakNext;
+    u.onerror = () => { if (session === readingSession) status.textContent = 'Audio could not play. Check your device’s speech settings and try again.'; };
+    currentSpeech = u;
+    synth.speak(u);
+  }
+  status.textContent = 'Reading aloud…';
+  speakNext();
+}
+
+function audioButton(label, action) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'choice audio-control';
+  b.textContent = label;
+  b.onclick = action;
+  return b;
+}
+
+function addClueAudio() {
+  app.querySelectorAll('.evidence').forEach((el, i) => {
+    const line = el.querySelector('p').textContent;
+    el.append(audioButton('Listen · ' + country[i], () => readAloud([[line, i ? 'sov' : 'us']])));
+  });
+}
+
+function screenText() {
+  const copy=[];
+  app.querySelectorAll('h1,h2,.eyebrow,.place,.legends span,.choice:not(.audio-control),p,label,small,textarea,summary,details a,.entry b,.evidence b').forEach(el => {
+    if (el.id === 'reader-status' || !el.getClientRects().length) return;
+    let line = el.matches('textarea') ? el.value : el.innerText;
+    if (line.trim()) copy.push([line, el.closest('.sov') ? 'sov' : el.closest('.evidence') ? 'us' : 'guide']);
+  });
+  return copy;
+}
+
+function addReadingTools() {
+  const bar = document.createElement('div');
+  bar.className = 'actions';
+  const status = document.createElement('small');
+  status.id = 'reader-status';
+  status.setAttribute('role','status');
+  bar.append(audioButton('Listen to this page', () => readAloud(screenText())), audioButton('Stop audio', stopReading), status);
+  app.querySelector('h1').after(bar);
+  const field = app.querySelector('textarea');
+  if (field) {
+    const toggle = document.createElement('label');
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.checked = autoRead;
+    checkbox.onchange = () => { autoRead = checkbox.checked; if (!autoRead) stopReading(); };
+    toggle.append(checkbox, ' Read both clues when I pick an object');
+    bar.append(toggle);
+    const label = app.querySelector('label[for="writing"]');
+    label.after(audioButton('Listen to question', () => readAloud([[label.textContent, 'guide']])));
+    field.after(audioButton('Listen to my writing', () => readAloud([[field.value.trim() || 'Your writing space is empty.', 'guide']])));
+  }
+}
+function route(){stopReading();let m=location.hash.match(/^#stop-([0-3])$/);if(m)room(+m[1]);else if(location.hash==='#book')book();else town();addReadingTools();counter();window.scrollTo(0,0);const h=app.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}window.addEventListener('hashchange',route);route();
