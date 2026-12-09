@@ -1,0 +1,51 @@
+name: Prepare classroom narration
+on:
+  push:
+    branches: [prepare-classroom-narration]
+    paths: ['.github/workflows/prepare-narration.yml']
+permissions:
+  contents: write
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Receive recording references and prepare permanent audio files
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          openssl genrsa -out "$tmp/private.pem" 3072 2>/dev/null
+          openssl rsa -in "$tmp/private.pem" -pubout -out narration-public.pem 2>/dev/null
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config user.name 'github-actions[bot]'
+          git add narration-public.pem
+          git commit -m 'Prepare one-time recording import key'
+          git push origin HEAD:prepare-classroom-narration
+          for i in $(seq 1 90); do
+            git pull -q --ff-only origin prepare-classroom-narration
+            if test -f recording-references.json; then break; fi
+            sleep 5
+          done
+          export CLIP_KEY="$tmp/private.pem"
+          python3 - <<'PY'
+          import os, json, base64, pathlib, subprocess, urllib.request, wave
+          from urllib.parse import urlsplit
+          refs=json.load(open("recording-references.json"))
+          expected={f"{i}-{j}-{s}" for i in range(4) for j in range(3) for s in ("us","sov")}
+          assert set(refs)==expected
+          pathlib.Path("audio").mkdir(exist_ok=True)
+          for name,enc in refs.items():
+              url=subprocess.check_output(["openssl","pkeyutl","-decrypt","-inkey",os.environ["CLIP_KEY"],"-pkeyopt","rsa_padding_mode:oaep"],input=base64.b64decode(enc)).decode()
+              assert urlsplit(url).hostname=="dnznrvs05pmza.cloudfront.net"
+              with urllib.request.urlopen(url,timeout=60) as response:
+                  data=response.read()
+              path=pathlib.Path("audio",name+".wav")
+              path.write_bytes(data)
+              with wave.open(str(path)) as f:
+                  assert f.getnframes()/f.getframerate()>3
+          PY
+          git add audio
+          git commit -m 'Add 24 classroom narrator recordings'
+          git push origin HEAD:prepare-classroom-narration
