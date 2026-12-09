@@ -29,6 +29,15 @@ function book(){app.innerHTML='<a href="#town" class="back">Town street</a><div 
 const synth = window.speechSynthesis;
 let readingSession = 0;
 let currentSpeech;
+let currentRecording;
+const recordings = new Map();
+stops.forEach((stop, i) => stop.objects.forEach((item, j) => {
+  ['us','sov'].forEach((side, t) => {
+    const path = 'audio/' + i + '-' + j + '-' + side + '.wav';
+    recordings.set(item[t+1], path);
+    recordings.set(country[t] + '. ' + item[t+1], path);
+  });
+}));
 let autoRead = false;
 let activeControl;
 function clearAudioControl() {
@@ -40,6 +49,12 @@ if (synth) synth.getVoices();
 function stopReading() {
   clearAudioControl();
   readingSession++;
+  if (currentRecording) {
+    currentRecording.onended = null;
+    currentRecording.onerror = null;
+    currentRecording.pause();
+    currentRecording = null;
+  }
   if (synth) synth.cancel();
   currentSpeech = null;
   const status = document.querySelector('#reader-status');
@@ -61,17 +76,38 @@ function narrator(side) {
 function readAloud(parts) {
   stopReading();
   const status = document.querySelector('#reader-status');
-  if (!synth || !window.SpeechSynthesisUtterance) {
-    status.textContent = 'Speech is unavailable in this browser. Try the device’s built-in screen reader.';
-    return;
-  }
-  const chunks = parts.map(([text, side]) => [text.trim().replace(/U\.S\./g, 'United States'), side]).filter(([text]) => text);
+  const chunks = parts.map(([text, side]) => [text.trim(), side]).filter(([text]) => text);
   const session = readingSession;
   function speakNext() {
     if (session !== readingSession) return;
     if (!chunks.length) { clearAudioControl(); status.textContent = 'Finished reading.'; return; }
     const [line, side] = chunks.shift();
-    const u = new SpeechSynthesisUtterance(line);
+    const path = recordings.get(line);
+    if (path && (side === 'us' || side === 'sov')) {
+      const audio = new Audio(path);
+      currentRecording = audio;
+      audio.onended = () => {
+        if (session !== readingSession) return;
+        currentRecording = null;
+        speakNext();
+      };
+      audio.onerror = () => {
+        if (session !== readingSession || currentRecording !== audio) return;
+        currentRecording = null;
+        speakGuide(line, side);
+      };
+      audio.play().catch(() => { if (audio.onerror) audio.onerror(); });
+      return;
+    }
+    speakGuide(line, side);
+  }
+  function speakGuide(line, side) {
+    if (!synth || !window.SpeechSynthesisUtterance) {
+      clearAudioControl();
+      status.textContent = 'Speech is unavailable in this browser.';
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(line.replace(/U\\.S\\./g, 'United States'));
     const voice = narrator(side);
     if (voice) u.voice = voice;
     u.lang = voice?.lang || 'en-US';
