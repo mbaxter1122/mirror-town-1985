@@ -46,7 +46,7 @@ function bg(i){return 'background-position:'+(i%2*100)+'% '+(Math.floor(i/2)*100
 function town(){app.innerHTML='<div class="eyebrow">USA / USSR &nbsp; · &nbsp; 1985</div><h1>Mirror Town</h1><p>Enter a building. Click each object, compare the two clues, and answer its question in your notebook or on your worksheet.</p><div class="town">'+stops.map((s,i)=>'<a class="building" href="#stop-'+i+'"><div class="art" style="'+bg(i)+'"></div>'+legends+'<div class="place">'+s.title+'<span>'+(complete(i)?'✓ Complete':'Enter building')+'</span></div></a>').join('')+'</div><details><summary>About this street and its sources</summary><p>This imaginary street brings two urban settings from 1985 together. Each left half shows a U.S. private business or rental. Each right half shows a Soviet state workplace, store, or housing office. Both countries also had other arrangements. Soviet signs appear in English for this tour. The pictures and paperwork are illustrations.</p><a href="https://kommunalka.colgate.edu/cfm/bilingual_view.cfm?ClipID=375&Format=Essay&Language=English&TourID=900">Colgate University · Housing waiting lists</a> · <a href="https://documents1.worldbank.org/curated/en/379991468134386346/pdf/777730v30Box370f0the0soviet0economy.pdf">A Study of the Soviet Economy · Retail trade</a></details>'}
 function room(i){const s=stops[i];app.innerHTML='<a class="back" href="#town">Town street</a><div class="eyebrow">Inside Mirror Town · 1985</div><h1>'+s.title+'</h1><p>Pick each of the three objects, compare both clues, and answer its question. Finish with the building comparison.</p><div class="layout"><div class="scene">'+legends+'<div class="art inside" style="'+bg(i)+'">'+s.objects.map((o,j)=>[0,1].map(t=>'<button class="num" data-j="'+j+'" aria-pressed="false" aria-label="'+country[t]+', '+o[0]+'" style="left:'+o[3][2*t]+'%;top:'+o[3][2*t+1]+'%">'+(j+1)+'</button>').join('')).join('')+'</div></div><section class="clues"><h2>Examine the room</h2><div class="actions">'+s.objects.map((o,j)=>'<button class="choice" aria-pressed="false" data-j="'+j+'">'+(j+1)+'. '+o[0]+'</button>').join('')+'</div><div id="clue" aria-live="polite"><p>Pick an object to find out what it tells you about life here.</p></div></section></div><section class="paper"><h2>Building comparison</h2><label for="writing">'+s.question+'</label><small>Use a detail from each side. You can start with “In the U.S.…” and “In the USSR…”</small><textarea id="writing"></textarea><small id="status"></small></section><div class="actions"><a href="#town" class="button">Return to the street</a><a href="#book" class="button">Read my notebook</a></div>';
 const a=document.querySelector('textarea');a.value=notes[i];function status(){document.querySelector('#status').textContent=s.objects.filter((_,j)=>seen[i]&(1<<j)).length+'/3 objects examined. '+answers[i].filter(x=>x.trim()).length+'/3 questions answered. '+(available?'Writing saves in this browser.':'Storage is unavailable. Print your notebook before leaving.')}
-a.oninput=()=>{notes[i]=a.value;persist();status()};app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{stopReading();const j=Number(b.dataset.j),o=s.objects[j];seen[i]|=1<<j;persist();app.querySelectorAll('[data-j]').forEach(k=>k.setAttribute('aria-pressed',String(+k.dataset.j===j)));document.querySelector('#clue').innerHTML='<h2>'+o[0]+'</h2>'+country.map((n,t)=>'<div class="evidence '+(t?'sov':'')+'"><b>'+n+'</b><p>'+o[t+1]+'</p></div>').join('');addClueAudio();showObjectQuestion(i,j,status);if(autoRead)readAloud([[country[0]+'. '+o[1],'us'],[country[1]+'. '+o[2],'sov']]);status()});status()}
+a.oninput=()=>{notes[i]=a.value;persist();status()};app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{stopReading();const j=Number(b.dataset.j),o=s.objects[j];seen[i]|=1<<j;persist();app.querySelectorAll('[data-j]').forEach(k=>k.setAttribute('aria-pressed',String(+k.dataset.j===j)));document.querySelector('#clue').innerHTML='<h2>'+o[0]+'</h2>'+country.map((n,t)=>'<div class="evidence '+(t?'sov':'')+'"><b>'+n+'</b><p>'+o[t+1]+'</p></div>').join('');addClueAudio();showObjectQuestion(i,j,status);markTerms(document.querySelector('#clue'));if(autoRead)readAloud([[country[0]+'. '+o[1],'us'],[country[1]+'. '+o[2],'sov']]);status()});status()}
 function showObjectQuestion(i, j, refresh) {
   const area = document.createElement('div');
   area.className = 'paper';
@@ -274,4 +274,211 @@ function addReadingTools() {
     beside(field, 'my writing', () => field.value.trim() || 'Your writing space is empty.');
   }
 }
-function route(){stopReading();let m=location.hash.match(/^#stop-([0-3])$/);if(m)room(+m[1]);else if(location.hash==='#book')book();else town();addReadingTools();counter();window.scrollTo(0,0);const h=app.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}window.addEventListener('hashchange',route);route();
+const termCards = [
+ [
+  "compare|comparison",
+  2,
+  0,
+  "Look at two things to see how they are alike and different.",
+  "look for similarities and differences",
+  "A shopper studies two cereal boxes side by side."
+ ],
+ [
+  "evidence",
+  2,
+  1,
+  "A fact or clue that helps show why an idea makes sense.",
+  "proof",
+  "A mechanic points out a crack that shows why the wheel needs fixing."
+ ],
+ [
+  "affect",
+  2,
+  2,
+  "To change what happens to someone or something.",
+  "influence",
+  "Water from a leak changes what happens to the cereal below."
+ ],
+ [
+  "request",
+  2,
+  3,
+  "To ask for something. A request is the thing someone asks for.",
+  "ask for; an appeal",
+  "A worker asks the clerk for a bike part."
+ ],
+ [
+  "suitable",
+  2,
+  6,
+  "Right for a person’s needs or for a certain job.",
+  "a good fit",
+  "A child tests a bike that fits."
+ ],
+ [
+  "assigned",
+  2,
+  7,
+  "Chosen for a certain person or purpose.",
+  "set aside for",
+  "A clerk gives a family the key to the home chosen for them."
+ ],
+ [
+  "target",
+  2,
+  8,
+  "A result that someone plans to reach.",
+  "goal",
+  "A planner shows how many bikes a factory aims to finish."
+ ],
+ [
+  "depend",
+  2,
+  9,
+  "To need someone or something in order to do something else.",
+  "rely",
+  "A bike builder needs another worker to bring wheels."
+ ],
+ [
+  "detail",
+  2,
+  10,
+  "One small, specific piece of information about something.",
+  "particular fact",
+  "A magnifying glass shows one small part of a wheel."
+ ],
+ [
+  "differ",
+  2,
+  11,
+  "To be unlike something else in one or more ways.",
+  "vary",
+  "Two lunch trays hold different meals."
+ ],
+ [
+  "agreement",
+  2,
+  12,
+  "A plan or promise that people accept together.",
+  "deal",
+  "Two people shake hands after agreeing on rental terms."
+ ],
+ [
+  "supports",
+  2,
+  14,
+  "Gives a reason to believe an idea or choice makes sense.",
+  "backs up",
+  "A student uses a price tag to back up a shopping choice."
+ ],
+ [
+  "capitalism",
+  3,
+  0,
+  "An economic system where people or companies can own businesses and sell goods to earn a profit.",
+  "private enterprise",
+  "A private shop owner chooses what fruit to buy and what price to charge."
+ ],
+ [
+  "communism",
+  3,
+  1,
+  "An economic system based on shared ownership of the places and tools used to make goods. In the Soviet example, the state ran most factories and planned what they made.",
+  "common ownership of production",
+  "Workers and planners study a production plan for a state-owned bike factory."
+ ],
+ [
+  "rubles",
+  3,
+  2,
+  "The money used in the Soviet Union. Shoppers used rubles to pay for things.",
+  "Soviet currency",
+  "A shopper pays for bread with Soviet money."
+ ],
+ [
+  "state store",
+  3,
+  3,
+  "A shop that the government owns and runs.",
+  "government-run shop",
+  "A clerk places official price cards beside food in a Soviet store."
+ ],
+ [
+  "lease",
+  3,
+  4,
+  "An agreement that lets someone use a home for a set time in return for rent.",
+  "rental agreement",
+  "A tenant and an owner sign papers beside apartment keys."
+ ],
+ [
+  "deposit",
+  3,
+  5,
+  "Money a renter gives the owner before moving in. The owner can use it to pay for damage or return it later.",
+  "security payment",
+  "A renter pays money up front and receives a receipt."
+ ],
+ [
+  "state housing",
+  3,
+  6,
+  "Homes owned by the government. In this lesson, a housing office helps decide which family gets an apartment.",
+  "government-owned homes",
+  "A clerk shows a family the apartment assigned to them."
+ ],
+ [
+  "work orders|order sheet",
+  3,
+  7,
+  "Factory paperwork that tells workers what a customer wants made, and how many to make.",
+  "production instructions",
+  "Builders read a paper order for bicycles."
+ ]
+];
+termCards.push(['examine|examined',2,1,'Look at something closely to learn more about it.','inspect','A mechanic looks closely at a bicycle wheel.']);
+const termIndex = new Map();
+termCards.forEach((card, i) => card[0].split('|').forEach(word => termIndex.set(word,i)));
+const termPattern = new RegExp('\\b(' + [...termIndex.keys()].sort((a,b)=>b.length-a.length).join('|') + ')\\b','gi');
+const termDialog = document.createElement('dialog');
+termDialog.className='term-dialog';
+termDialog.setAttribute('aria-labelledby','term-name');
+termDialog.innerHTML='<div class="term-bar"><strong id="term-tier"></strong><button type="button" aria-label="Close word card">Close</button></div><h2 id="term-name"></h2><img alt=""><p id="term-meaning"></p><p><b>Synonym or phrase</b> <span id="term-synonym"></span></p>';
+document.body.append(termDialog);
+let termSource;
+termDialog.querySelector('button').onclick=()=>termDialog.close();
+termDialog.addEventListener('close',()=>{stopReading();if(termSource?.isConnected)termSource.focus({preventScroll:true});});
+termDialog.addEventListener('click',e=>{if(e.target===termDialog){const b=termDialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)termDialog.close();}});
+function openTerm(trigger) {
+  const word=trigger.textContent.toLowerCase();
+  const [forms,tier,art,meaning,synonym,alt]=termCards[termIndex.get(word)];
+  stopReading();
+  termSource=trigger;
+  termDialog.querySelector('#term-name').textContent=word;
+  termDialog.querySelector('#term-tier').textContent=tier===2?'Tier 2 · Academic word':'Tier 3 · History and economics';
+  termDialog.querySelector('#term-meaning').textContent=word==='comparison'?'A look at how two things are alike and different.':meaning;
+  termDialog.querySelector('#term-synonym').textContent=word==='comparison'?'side-by-side look':synonym;
+  const img=termDialog.querySelector('img');img.src='word-art/t'+tier+'-'+art+'.jpg';img.alt=alt;
+  const listen = audioButton('Listen to the word card', () => readAloud([[word + '. '+termDialog.querySelector('#term-meaning').textContent + ' A similar word or phrase is ' + termDialog.querySelector('#term-synonym').textContent, 'guide']]));
+  termDialog.querySelector('.term-audio')?.remove();listen.classList.add('term-audio');termDialog.append(listen);
+  termDialog.showModal();
+}
+function markTerms(root) {
+  for (const el of root.querySelectorAll('p,small,label[for],.entry b,h2,h3,.scene .legends span,.term-intro')) {
+    if(el.closest('a,button,.entry .section-reading:has(p),#status,#reader-status'))continue;
+    for(const node of [...el.childNodes]){
+      if(node.nodeType!==Node.TEXT_NODE)continue;
+      let from=0;const fragment=document.createDocumentFragment();
+      for(const match of node.data.matchAll(termPattern)){
+        fragment.append(node.data.slice(from,match.index));
+        const button=document.createElement('button');
+        button.type='button';button.className='term-word';button.setAttribute('aria-haspopup','dialog');
+        button.textContent=match[0];button.onclick=e=>{e.preventDefault();openTerm(button);};
+        fragment.append(button);from=match.index+match[0].length;
+      }
+      if(from){fragment.append(node.data.slice(from));node.replaceWith(fragment);}
+    }
+  }
+}
+
+function route(){if(termDialog.open)termDialog.close();stopReading();let m=location.hash.match(/^#stop-([0-3])$/);if(m)room(+m[1]);else if(location.hash==='#book')book();else town();addReadingTools();if(!m && location.hash!=='#book'){const hint=document.createElement('p');hint.className='term-intro';hint.textContent='Select an underlined word to explore its meaning, including capitalism and communism.';app.querySelector('.town').before(hint);}markTerms(app);counter();window.scrollTo(0,0);const h=app.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}window.addEventListener('hashchange',route);route();
