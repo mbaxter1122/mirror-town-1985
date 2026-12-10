@@ -90,7 +90,9 @@ const synth = window.speechSynthesis;
 let readingSession = 0;
 let currentSpeech;
 let currentRecording;
+const GUIDE_CATALOG = ["Who can lower the price of cereal in the U.S. store? Who sets prices in the Soviet state store?","The Soviet shopper wants carrots, but only peas arrive. Why might the U.S. grocer and the Soviet clerk stock different foods?","Imagine you have just enough money for dinner. What could slow you down at the Soviet counter? What might you change at the U.S. checkout?","A family needs a bigger home. What would it look for in a U.S. newspaper ad? What would it look for on the Soviet notice board?","Why would a U.S. renter check the deposit on a lease, while a Soviet housing clerk asks how many people share a room?","What has to happen before a family gets the keys in each office?","A shop asks for twenty bikes with baskets. Which paper would help each factory manager decide what to build?","One factory has unsold bikes. The other is waiting for steel. How could each problem slow the building of frames?","Why would a worker in either factory check a wheel before sending out the bike?","A sandwich sells out at the diner and a soup runs out at the canteen. Who or what helps decide tomorrow’s menu in each place?","You have a short lunch break. Which counter would you choose for speed? What detail supports your choice?","Look at the people eating together. Name one thing workers in both countries have in common and one way their lunch choices can differ.","Both shoppers need food for dinner. How can prices and the food on the shelf shape what each one takes home?","Grocery store","Price signs","Food shelves","Shopping counter","Two families need a larger home. What might help each family move, and what might make it wait?","Apartment office","Notice board","Paperwork","Keys","Riders want a different kind of bike. What evidence shows who could change what each factory builds?","Bicycle works","Work orders","Bicycle frames","Tool bench","It is lunchtime in 1985. How does the way each place is run affect what a worker can order?","Lunch counter","Menus","Serving counter","Lunch tables","Mirror Town","USA / USSR · 1985","Inside Mirror Town · 1985","Examine the room","Building comparison","My field notebook","USA · Capitalism","USSR · Communism","United States","Soviet Union","No response yet.","Your answer space is empty.","Your writing space is empty.","Read both clues when I pick an object","About this street and its sources","Colgate University · Housing waiting lists","A Study of the Soviet Economy · Retail trade","Enter building","Complete","Writing saves in this browser.","Storage is unavailable. Print your notebook before leaving.","0 of 3 objects examined.","1 of 3 objects examined.","2 of 3 objects examined.","3 of 3 objects examined.","0 of 3 questions answered.","1 of 3 questions answered.","2 of 3 questions answered.","3 of 3 questions answered.","0 of 4 buildings complete.","1 of 4 buildings complete.","2 of 4 buildings complete.","3 of 4 buildings complete.","4 of 4 buildings complete.","Review your answers and check that each comparison uses evidence from both sides.","Enter a building. Click each object, compare the two clues, and answer its question in your notebook or on your worksheet.","This imaginary street brings two urban settings from 1985 together. Each left half shows a U.S. private business or rental. Each right half shows a Soviet state workplace, store, or housing office. Both countries also had other arrangements. Soviet signs appear in English for this tour. The pictures and paperwork are illustrations.","Pick each of the three objects, compare both clues, and answer its question. Finish with the building comparison.","Pick an object to find out what it tells you about life here.","Use a detail from each side. You can start with “In the U.S.…” and “In the USSR…”"];
 const recordings = new Map();
+const guideRecordings = new Map(GUIDE_CATALOG.map((line, i) => [line, "audio/guide/g" + i + ".wav"]));
 stops.forEach((stop, i) => stop.objects.forEach((item, j) => {
   ['us','sov'].forEach((side, t) => {
     const path = 'audio/' + i + '-' + j + '-' + side + '.wav';
@@ -123,6 +125,10 @@ function stopReading() {
 
 function narrator(side) {
   const voices = synth.getVoices().filter(v => /^en/i.test(v.lang));
+  if (side !== 'sov') {
+    const american = voices.filter(v => /^en[-_]US/i.test(v.lang));
+    return american.find(v => /guy|andrew|david|aaron|alex|tom\\b|reed|nathan/i.test(v.name)) || american.find(v => /natural|enhanced|premium|google/i.test(v.name)) || american[0] || voices.find(v => v.default);
+  }
   const natural = voices.filter(v => /natural|neural|enhanced|premium|google/i.test(v.name));
   const preferred = natural.length ? natural : voices;
   if (side === 'sov') {
@@ -142,8 +148,8 @@ function readAloud(parts) {
     if (session !== readingSession) return;
     if (!chunks.length) { clearAudioControl(); status.textContent = 'Finished reading.'; return; }
     const [line, side] = chunks.shift();
-    const path = recordings.get(line);
-    if (path && (side === 'us' || side === 'sov')) {
+    const path = side === 'guide' ? guideRecordings.get(line) : recordings.get(line);
+    if (path) {
       const audio = new Audio(path);
       currentRecording = audio;
       audio.onended = () => {
@@ -207,7 +213,7 @@ function audioButton(label, action) {
 function beside(section, description, getText = () => section.textContent, side = 'guide') {
   const row = document.createElement('div');
   row.className = 'section-reading';
-  const button = audioButton('▶ Listen', () => readAloud([[getText(), side]]));
+  const button = audioButton('▶ Listen', () => readAloud(getText().trim().split(/(?<=buildings complete\\.) /).map(text => [text, side])));
   button.title = 'Listen to ' + description;
   button.setAttribute('aria-label', button.title);
   section.before(row);
@@ -222,13 +228,26 @@ function addClueAudio() {
 }
 
 function screenText() {
-  const copy=[];
-  app.querySelectorAll('h1,h2,.eyebrow,.place,.legends span,.choice:not(.audio-control),p,label,small,textarea,summary,details a,.entry b,.evidence b').forEach(el => {
-    if (el.id === 'reader-status' || !el.getClientRects().length) return;
-    let line = el.matches('textarea') ? el.value : el.innerText;
-    if (line.trim()) copy.push([line, el.closest('.sov') ? 'sov' : el.closest('.evidence') ? 'us' : 'guide']);
-  });
-  return copy;
+  const parts = [];
+  for (const el of app.querySelectorAll('h1,h2,h3,.eyebrow,.place,.legends span,.choice:not(.audio-control),p,label,small,textarea,summary,details a,.entry b,.evidence b')) {
+    if (el.id === 'reader-status' || !el.getClientRects().length) continue;
+    const line = (el.matches('textarea') ? el.value : el.textContent).trim().replace(/\\s+/g,' ');
+    if (!line) continue;
+    const add = text => parts.push([text, 'guide']);
+    if (el.matches('.place')) {
+      add(el.firstChild.textContent);
+      add(el.querySelector('span').textContent.replace('✓ ', ''));
+    } else if (el.id === 'status') {
+      line.split(/(?<=\\.) /).forEach(text => add(text.replace('/3', ' of 3')));
+    } else if (/^\\d of 4 buildings complete\\./.test(line)) {
+      line.split(/(?<=\\.) /).forEach(add);
+    } else if (el.matches('.choice')) {
+      add(line.replace(/^\\d+\\. /, ''));
+    } else {
+      parts.push([line, el.closest('.sov') && el.matches('p') ? 'sov' : el.closest('.evidence') && el.matches('p') ? 'us' : 'guide']);
+    }
+  }
+  return parts;
 }
 
 function addReadingTools() {
